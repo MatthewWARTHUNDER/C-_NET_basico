@@ -1,16 +1,20 @@
-namespace BancWinForms;
+using System;
+using System.Windows.Forms;
+using BancoWinForms.Data;
+using BancoWinForms.Forms;
 
-static class Program
+namespace BancoWinForms
 {
-    /// <summary>
-    ///  The main entry point for the application.
-    /// </summary>
-    [STAThread]
-    static void Main()
+    static class Program
     {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
-        ApplicationConfiguration.Initialize();
-        Application.Run(new Form1());
-    }    
+        [STAThread]
+        static void Main()
+        {
+            Database db = new Database();
+            db.TestConnection();
+
+            ApplicationConfiguration.Initialize();
+            Application.Run(new LoginForm());
+        }
+    }
 }

@@ -1,12 +1,14 @@
 using BancoWinForms.Models;
+using System;
+using System.Collections.Generic;
 
-namespace BancoWinForms.Models
+namespace BancoWinForms.Services
 {
     public class BancoService
     {
         private Usuario usuario;
 
-        public BancoService(Usuario U)
+        public BancoService(Usuario u)
         {
             usuario = u;
         }
@@ -20,13 +22,13 @@ namespace BancoWinForms.Models
                 Tipo = "Depositar",
                 Valor = valor
             });
-            return $"Deposito de R${valor} realizado com sucesso!";
+            return $"Depósito de R${valor} realizado com sucesso!";
         }
 
-        public string Scar(decimal valor)
+        public string Sacar(decimal valor)
         {
-            if (valor > Usuario.saldo)
-            return "saldo insuficiente!"
+            if (valor > usuario.Saldo)
+                return "Saldo insuficiente!";
 
             usuario.Saldo -= valor;
             usuario.Historico.Add(new Transacao
@@ -38,7 +40,12 @@ namespace BancoWinForms.Models
             return $"Saque de R${valor} realizado com sucesso!";
         }
 
-        public List<Transacao> obterHistorico()
+        public decimal VerSaldo()
+        {
+            return usuario.Saldo;
+        }
+
+        public List<Transacao> ObterHistorico()
         {
             return usuario.Historico;
         }
